@@ -1,0 +1,60 @@
+{
+  "openapi": "3.0.0",
+  "info": { "title": "EventFlow API", "version": "1.0.0" },
+  "servers": [{ "url": "http://localhost:5000/api" }],
+  "paths": {
+    "/auth/register": {
+      "post": {
+        "summary": "Register",
+        "requestBody": { "required": true },
+        "responses": { "200": { "description": "ok" } }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "summary": "Login",
+        "responses": { "200": { "description": "ok" } }
+      }
+    },
+    "/simulations": {
+      "get": {
+        "summary": "List simulations",
+        "responses": { "200": { "description": "ok" } }
+      },
+      "post": {
+        "summary": "Create simulation",
+        "responses": { "200": { "description": "ok" } }
+      }
+    },
+    "/simulations/{id}": {
+      "get": {
+        "summary": "Get simulation",
+        "responses": { "200": { "description": "ok" } }
+      }
+    },
+    "/simulations/{id}/start": {
+      "post": {
+        "summary": "Start simulation",
+        "responses": { "200": { "description": "ok" } }
+      }
+    },
+    "/simulations/{id}/inject": {
+      "post": {
+        "summary": "Inject event",
+        "responses": { "200": { "description": "ok" } }
+      }
+    },
+    "/simulations/{id}/failure": {
+      "post": {
+        "summary": "Inject failure",
+        "responses": { "200": { "description": "ok" } }
+      }
+    },
+    "/templates": {
+      "get": {
+        "summary": "List templates",
+        "responses": { "200": { "description": "ok" } }
+      }
+    }
+  }
+}

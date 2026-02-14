@@ -1,0 +1,59 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String       @id @default(uuid())
+  email        String       @unique
+  name         String?
+  passwordHash String?
+  simulations  Simulation[]
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+}
+
+model Simulation {
+  id          String    @id @default(uuid())
+  userId      String?
+  user        User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  name        String
+  description String?
+  config      Json
+  isPublic    Boolean   @default(false)
+  shareToken  String?   @unique
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  sharedSimulations SharedSimulation[] @relation("SimulationShares")
+
+  @@index([userId])
+  @@index([isPublic])
+}
+
+model Template {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  config      Json
+  category    String
+  thumbnail   String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([category])
+}
+
+model SharedSimulation {
+  id             String      @id @default(uuid())
+  simulationId   String
+  simulation     Simulation  @relation("SimulationShares", fields: [simulationId], references: [id], onDelete: Cascade)
+  sharedWithEmail String
+  permission     String      @default("view")
+  createdAt      DateTime    @default(now())
+
+  @@unique([simulationId, sharedWithEmail])
+}

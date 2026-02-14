@@ -1,0 +1,5 @@
+- Clarify requirements only when ambiguous.
+- Use npm as package manager.
+- Keep code ASCII and concise comments when needed.
+- Follow project structure already defined; avoid adding unrelated files.
+- Do not install extensions unless requested.
